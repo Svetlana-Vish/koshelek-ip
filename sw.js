@@ -1,5 +1,5 @@
-// Кошелёк ИП — offline cache. Version 202611280653
-const CACHE = "koshelek-202611280653";
+// Кошелёк ИП — offline cache. Version 202611280658
+const CACHE = "koshelek-202611280658";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
